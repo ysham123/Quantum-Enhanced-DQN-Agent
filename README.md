@@ -1,6 +1,32 @@
+<div align="center">
+
 # Quantum-Enhanced DQN Agent
 
-A Deep Q-Network (DQN) reinforcement learning agent enhanced with quantum computing capabilities for quantum circuit optimization tasks.
+**A hybrid classical-quantum Deep Q-Network reinforcement learning agent for quantum circuit optimization.**
+
+![Python](https://img.shields.io/badge/Python-3.8%2B-0F172A?style=flat-square&logo=python&logoColor=38BDF8)
+![PyTorch](https://img.shields.io/badge/PyTorch-DQN-0F172A?style=flat-square&logo=pytorch&logoColor=EE4C2C)
+![Qiskit](https://img.shields.io/badge/Qiskit-Quantum_Circuits-0F172A?style=flat-square&logo=qiskit&logoColor=A78BFA)
+
+[Overview](#overview) · [Architecture](#architecture) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Results](#results)
+
+</div>
+
+---
+
+<p align="center">
+  <img src="enhanced_quantum_dqn_performance.png" width="880" alt="Quantum-Enhanced DQN training reward, loss convergence, and epsilon decay curves" />
+  <br /><sub>Training reward, TD loss convergence, and epsilon-greedy exploration decay across episodes.</sub>
+</p>
+
+```mermaid
+flowchart LR
+    ENV["Quantum Environment<br/>Qiskit statevector"] -->|state| NET["Hybrid Q-Network<br/>Classical MLP + Quantum Layer"]
+    NET -->|ε-greedy gate X / H / RZ| ENV
+    ENV -->|"(s, a, r, s')"| BUF[(Experience Replay)]
+    BUF -->|minibatch| UPD["Target Network TD Update"]
+    UPD --> NET
+```
 
 ## Overview
 
